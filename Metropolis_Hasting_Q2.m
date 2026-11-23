@@ -1,6 +1,7 @@
 %Q2L 1D nearest-neighbour Ising Model
 
 %parameters
+hist_T = [0.5, 1.5, 3.5];
 N = 100; %number of spins
 T_values =linspace(0.2,4.5,30); %temps being tested
 burn_in = 1000; %burn in removes bias from starting point, i.e sweeps to ignore
@@ -12,8 +13,8 @@ mean_abs_mag = zeros(size(T_values)); %stores absolute mean values for each temp
 for t = 1:length(T_values) %loops over temperatures
     T = T_values(t);
     spins = randi([0,1],N,1)* 2-1; %x0, the initial starting point
-    mag_history = zeros(num_smaples,1); %array to store magnetisation at each sweep.
-    total_sweeps = burn_in +num_smaples;
+    mag_history = zeros(num_samples,1); %array to store magnetisation at each sweep.
+    total_sweeps = burn_in +num_samples;
     for sweep = 1:total_sweeps %markov chain
         for step= 1:N %N attempts to flip a random spin
             i = randi(N); %q, the proposal for which magnet to spin
