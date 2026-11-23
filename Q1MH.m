@@ -14,11 +14,12 @@ for i = 2:N
 
     if (symmetric == true)
         alpha = target_distri(potential_sample) / target_distri(current_sample);
+        % NOTE: this simplified formula only works if the proposed distribution is symmetric
     else
         alpha = (target_distri(potential_sample) * q(current_sample, potential_sample)) / (target_distri(current_sample) * q(potential_sample, current_sample));
     end
     % calculate alpha
-    % NOTE: the simplified formula only works if the proposed distribution is symmetric
+
 
     if (alpha > 1)
         alpha = 1;
