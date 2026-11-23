@@ -24,7 +24,7 @@ for i = 2:N
     if (alpha > 1)
         alpha = 1;
     end
-    % Alpha is a probability, and so is bounded above by 1
+    % Alpha is a probability, and so is bounded above by 1. This acts the same way as taking the minimum between 1 and the formula.
 
     random_acceptance_lvl = rand;
     if (alpha >= random_acceptance_lvl && potential_sample >= 0 && potential_sample <= 1)
