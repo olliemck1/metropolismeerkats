@@ -42,19 +42,52 @@ for t = 1:length(T_values) %loops over temperatures
     end
 
     mean_abs_mag(t) = mean(abs(mag_history));
-    if any(abs(T-hist_T)<1e-6)
-        hist_samples(:,hist_col)=mag_history;
-        hist_col = hist_col+1;
-    end
 end
 
-figure;
-plot(T_values,mean_abs_mag,"o-")
-xlabel("Temperature")
-ylabel("Mean Absolute Magnetization")
-title("Nearest-Neighbour Ising Model")
-grid on
+%This section was written with Google Gemini- prompt "Provide Matlab code
+%for the exact solution to a 1D ising model"
+% Exact theoretical curve for finite N (periodic boundary conditions)
+exact_abs_mag = zeros(size(T_values));
 
+% Helper function for log(n choose r) to avoid overflow
+log_nchoosek = @(n, r) gammaln(n + 1) - gammaln(r + 1) - gammaln(n - r + 1);
+
+for t = 1:length(T_values)
+    T = T_values(t);
+
+    % Account for the 2 fully aligned ground states (m = 0 and m = N, k = 0)
+    % Shift energy by +N (so ground state E_shifted = 0) to prevent exp(N/T) overflow at low T
+    Z = 2; 
+    weighted_mag = 2 * 1.0; % |mu| = 1 for both ground states
+
+    for m = 1:(N - 1)
+        abs_mu = abs(1 - 2*m/N);
+        max_k = min(m, N - m);
+
+        for k = 1:max_k
+            % Number of microstates with m down-spins and 2k domain walls
+            log_g = log(N / k) + log_nchoosek(m - 1, k - 1) + log_nchoosek(N - m - 1, k - 1);
+
+            % Boltzmann weight relative to ground state (dE_total = 4*k)
+            weight = exp(log_g - (4 * k) / T);
+
+            Z = Z + weight;
+            weighted_mag = weighted_mag + abs_mu * weight;
+        end
+    end
+
+    exact_abs_mag(t) = weighted_mag / Z;
+end
+figure;
+plot(T_values, exact_abs_mag, 'k-', 'LineWidth', 1.8, 'DisplayName', 'Exact Solution (N = 100)');
+hold on;
+plot(T_values, mean_abs_mag, 'bo', 'MarkerSize', 6, 'LineWidth', 1.2, 'DisplayName', 'Metropolis-Hastings');
+hold off;
+xlabel('Temperature (T)');
+ylabel('Mean Absolute Magnetisation E[|\mu|]');
+title('1D Nearest-Neighbour Ising Model (N = 100)');
+legend('Location', 'best');
+grid on;
 figure;
 for h = 1:length(hist_T)
     T = hist_T(h);

@@ -1,12 +1,11 @@
 %Q3: 1D Long-Range Ising model
 
-%Q2L 1D nearest-neighbour Ising Model
 
 %parameters
 a_values = [0.8,1.3,1.7,2.5];%decay exponents to compare
-N = 100; %number of spins
+N = 1000; %number of spins
 T_values =linspace(0.5,28,45); %temps being tested
-burn_in = 1000; %burn in removes bias from starting point, i.e sweeps to ignore
+burn_in = 2000; %burn in removes bias from starting point, i.e sweeps to ignore
 num_samples = 5000; %sweeps recorded after burn in
 
 mean_abs_mag = zeros(length(a_values),length(T_values)); %stores absolute mean values for each temp and a
@@ -52,7 +51,7 @@ end
 hold off;
 xlabel("Temperature")
 ylabel("Mean Absolute Magnetization")
-title("1D Long-Range Ising Model (N = 100)")
+title("1D Long-Range Ising Model (N = 1000)")
 legend("Location","best")
 grid on
 
