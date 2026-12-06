@@ -1,10 +1,8 @@
 [target_distri, proposed_distri, symmetric, q, x0, N_values] = start_data2;
 % Get the start data
 
-% --------------------------------------------------
-% Calculate the normalised target density
-% --------------------------------------------------
 
+% Calculate the normalised target density
 x = linspace(0, 1, 2000);
 y = zeros(length(x), 1);
 for i = 1:length(x)
