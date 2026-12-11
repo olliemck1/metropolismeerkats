@@ -2,9 +2,9 @@
 rng(1);
 %parameters
 a_values = [0.8,1.3,1.7,2.5];%decay exponents to compare
-N = 1000; %number of spins
+N = 100; %number of spins
 T_values =linspace(0.5,28,45); %temps being tested
-burn_in = 2000; %burn in removes bias from starting point, i.e sweeps to ignore
+burn_in = 1000; %burn in removes bias from starting point, i.e sweeps to ignore
 num_samples = 5000; %sweeps recorded after burn in
 mean_abs_mag = zeros(length(a_values),length(T_values)); %stores absolute mean values for each temp and a
 idx = (1:N)';
@@ -38,12 +38,13 @@ for a_idx = 1:length(a_values)
 end
 colours = [0.000 0.447 0.741; 0.850 0.325 0.098; 0.466 0.674 0.188; 0.494 0.184 0.556];
 markers = {'o','s','^','d'};
-figure;
+figure("Color","w");
 hold on;
 for a_idx = 1:length(a_values)
     plot(T_values, mean_abs_mag(a_idx,:),"-","Marker",markers{a_idx},"Color",colours(a_idx,:),"LineWidth",2,"MarkerSize",7,"DisplayName",sprintf("a = %.1f",a_values(a_idx)));
 end
 hold off;
+title(sprintf("1D Long-Range Ising Model (N=%d)",N))
 xlabel("Temperature T")
 ylabel("Mean of |\mu|")
 ylim([0 1.05])
