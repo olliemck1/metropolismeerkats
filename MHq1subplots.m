@@ -14,6 +14,7 @@ y = y / rough_area;
 
 % Run separate Metropolis-Hastings simulations
 figure(1);
+set(gcf, 'Position', [100, 100, 1200, 360]);
 for j = 1:length(N_values)
     N = N_values(j);
     % Select the number of samples for this simulation
@@ -75,6 +76,7 @@ for j = 1:length(N_values)
     % Plot Markov chain for N = 100000
     if N == 100000
         figure(2);
+        set(gcf, 'Position', [100, 100, 900, 300]);
         plot(1:N, samples);
         xlabel('Iteration', 'FontSize', 16);
         ylabel('Sample value', 'FontSize', 16);
@@ -85,5 +87,8 @@ for j = 1:length(N_values)
     end
 
 end
-
-disp("FIN")
+figure(1);
+sgtitle('MH Samples Versus True Normalised PDF', 'FontSize', 16, ...
+    'FontWeight', 'bold', ...
+    'FontName', 'Arial');
+disp("FINISHED")
